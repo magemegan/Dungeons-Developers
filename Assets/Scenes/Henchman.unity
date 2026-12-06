@@ -207,6 +207,10 @@ PrefabInstance:
       propertyPath: den
       value: 
       objectReference: {fileID: 1551309086}
+    - target: {fileID: 7081475073902665486, guid: 1e1293597b97ff14695a033a096908b9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7628293043946472032, guid: 1e1293597b97ff14695a033a096908b9, type: 3}
       propertyPath: m_Name
       value: Cobold
@@ -711,6 +715,10 @@ PrefabInstance:
       propertyPath: den
       value: 
       objectReference: {fileID: 1551309086}
+    - target: {fileID: 7081475073902665486, guid: 1e1293597b97ff14695a033a096908b9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7628293043946472032, guid: 1e1293597b97ff14695a033a096908b9, type: 3}
       propertyPath: m_Name
       value: Cobold (1)

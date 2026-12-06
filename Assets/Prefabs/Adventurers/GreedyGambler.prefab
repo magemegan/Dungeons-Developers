@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 8073450047508508029}
   - component: {fileID: 5569248242508126022}
   - component: {fileID: 6757073619776576872}
+  - component: {fileID: 5432487615052075832}
   m_Layer: 0
   m_Name: GreedyGambler
   m_TagString: Adventurer
@@ -248,6 +249,19 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &5432487615052075832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4701825104202697613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96990c61eb28a26489af573b265fd6d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MultiAgentUtility
+  agentType: 0
 --- !u!1001 &5804979420619877592
 PrefabInstance:
   m_ObjectHideFlags: 0

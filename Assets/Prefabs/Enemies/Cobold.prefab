@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 8475346423825743985}
   - component: {fileID: 7729718370067778135}
   - component: {fileID: 6592962441144252990}
+  - component: {fileID: -1872838809490287363}
   m_Layer: 0
   m_Name: Cobold
   m_TagString: Enemy
@@ -205,6 +206,19 @@ MonoBehaviour:
   fleeHealth: 0.2
   stealDistance: 1
   searchDepth: 2
+--- !u!114 &-1872838809490287363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7628293043946472032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96990c61eb28a26489af573b265fd6d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MultiAgentUtility
+  agentType: 0
 --- !u!1001 &2635184837331099924
 PrefabInstance:
   m_ObjectHideFlags: 0

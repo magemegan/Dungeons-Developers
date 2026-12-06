@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6973978055291132108}
   - component: {fileID: 2872974547658575654}
   - component: {fileID: 423645369492178544}
+  - component: {fileID: -202880280850453477}
   m_Layer: 0
   m_Name: Adaptive Fighter
   m_TagString: Adventurer
@@ -212,3 +213,16 @@ MonoBehaviour:
   moveCloserReward: 2
   invalidActionPenalty: -3
   holdPenalty: -1
+--- !u!114 &-202880280850453477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8162283990323849400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96990c61eb28a26489af573b265fd6d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MultiAgentUtility
+  agentType: 0
