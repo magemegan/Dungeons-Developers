@@ -218,7 +218,44 @@ public class MultiAgentUtility : MonoBehaviour
         MultiAgentSystem.Instance.SendCallout(this, callout);
     }
 
+    // Respond to a callout
+    public void ReceiveCallout(MultiAgentUtility sender, AgentCallout callout, AssistanceRequest request)
+    {
+        if (sender == null || request == null)
+            return;
 
+        // Only respond to combat callouts
+        if (callout != AgentCallout.CombatStarted)
+            return;
+
+        if (!IsAlive() || CombatManager.Instance == null)
+            return;
+
+        if (CombatManager.Instance.GetCombatants().Contains(gameObject))
+            return;
+
+        if (GetComponent<AICombatBase>() == null)
+        {
+            Debug.LogError(name + " cannot join combat because it has no AICombatBase!");
+            return;
+        }
+
+        // Decide whether to go into combat
+        if (ShouldAcceptAssistance(request))
+        {
+            if (AcceptAssistance(request))
+            {
+                Debug.Log(name + " is joining combat!");
+
+                CombatManager.Instance.AddCombatant(gameObject);
+            }
+        }
+        else
+        {
+            DeclineAssistance(request);
+            Debug.Log(name + " is not joining combat");
+        }
+    }
 
 
 

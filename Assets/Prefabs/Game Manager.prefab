@@ -194,6 +194,7 @@ GameObject:
   - component: {fileID: 2059950236622366027}
   - component: {fileID: 1037957450836878250}
   - component: {fileID: 2899154753008126468}
+  - component: {fileID: 5138700629558425838}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -256,6 +257,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHUD
   coinsText: {fileID: 6938601295641243878}
+--- !u!114 &5138700629558425838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4436458783400440440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ca3f877eaa4c0241a97cb74583100d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MultiAgentSystem
 --- !u!1 &5045549760933052571
 GameObject:
   m_ObjectHideFlags: 0

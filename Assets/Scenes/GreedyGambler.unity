@@ -176,6 +176,79 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 935a25243a075ad479633267f5487b92, type: 3}
+--- !u!1001 &336446572
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1237350093907664109, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: tilemap
+      value: 
+      objectReference: {fileID: 8329695624471161992}
+    - target: {fileID: 1610904021988397762, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4701825104202697613, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: m_Name
+      value: GreedyGambler (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6263548484162978854, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 8.47
+      objectReference: {fileID: 0}
+    - target: {fileID: 6263548484162978854, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -14.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 6263548484162978854, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6263548484162978854, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6263548484162978854, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6263548484162978854, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6263548484162978854, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6263548484162978854, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6263548484162978854, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6263548484162978854, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6426623411294294733, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: tilemap
+      value: 
+      objectReference: {fileID: 8329695624471161992}
+    - target: {fileID: 8073450047508508029, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
+      propertyPath: floorTilemap
+      value: 
+      objectReference: {fileID: 8329695624471161992}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 80e72dd0a0a1eb748b06c6f45b8839ed, type: 3}
 --- !u!1001 &666256931
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1085,6 +1158,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CombatLogUI
       objectReference: {fileID: 0}
+    - target: {fileID: 8675812236425552194, guid: 3e10208a607d3604d81af2868652fb40, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1098,6 +1175,7 @@ SceneRoots:
   - {fileID: 5882690665435210610}
   - {fileID: 8329695624471161991}
   - {fileID: 1058498049925546905}
+  - {fileID: 336446572}
   - {fileID: 1738290529}
   - {fileID: 922196525}
   - {fileID: 1179056015}

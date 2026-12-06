@@ -1,8 +1,9 @@
-using UnityEngine;
-using static GameManager;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.InputSystem;
+using static GameManager;
+using static MultiAgentUtility;
 
 public class CombatManager : MonoBehaviour
 {
@@ -24,6 +25,13 @@ public class CombatManager : MonoBehaviour
     public void StartCombat(GameObject adventurer, GameObject enemy)
     {
         if (IsInCombat)
+        {
+            AddCombatant(adventurer);
+            AddCombatant(enemy);
+            return;
+        }
+
+        if (adventurer == null || enemy == null)
             return;
 
         if (CombatIntroUI.Instance != null)
@@ -38,6 +46,16 @@ public class CombatManager : MonoBehaviour
         combatants.Add(adventurer);
         combatants.Add(enemy);
 
+        // Send out a call to combat
+        MultiAgentUtility enemyUtility = enemy.GetComponent<MultiAgentUtility>();
+        MultiAgentUtility adventurerUtility = adventurer.GetComponent<MultiAgentUtility>();
+
+        if (enemyUtility != null)
+            enemyUtility.SendCallout(AgentCallout.CombatStarted);
+
+        if (adventurerUtility != null)
+            adventurerUtility.SendCallout(AgentCallout.CombatStarted);
+
         StopMovement(adventurer);
         StopMovement(enemy);
 
@@ -47,6 +65,45 @@ public class CombatManager : MonoBehaviour
 
         StartCoroutine(StartTurn(adventurer));
         
+    }
+
+    // Add new agent to combat
+    public void AddCombatant(GameObject combatant)
+    {
+        if (!IsInCombat || combatant == null)
+            return;
+
+        // Prevent duplicates
+        if (combatants.Contains(combatant))
+            return;
+
+        if (combatant.GetComponent<AICombatBase>() == null)
+        {
+            Debug.LogError(combatant.name + " does not have an AICombatBase!");
+            return;
+        }
+
+        if (!IsAlive(combatant))
+            return;
+
+        // Add to end of turn order
+        combatants.Add(combatant);
+
+        // Stop exploration movement
+        StopMovement(combatant);
+
+        Debug.Log(combatant.name + " joined combat!");
+
+        CombatLog.Instance.Log(combatant.name + " joined the combat.");
+
+        // Register with the multi-agent system
+        if (MultiAgentSystem.Instance != null)
+        {
+            MultiAgentUtility utility = combatant.GetComponent<MultiAgentUtility>();
+
+            if (utility != null)
+                utility.UpdateAgentStatus();
+        }
     }
 
     private IEnumerator StartTurn(GameObject combatant)
@@ -142,24 +199,30 @@ public class CombatManager : MonoBehaviour
     {
         bool adventurersAlive = false;
         bool enemiesAlive = false;
+
         foreach (GameObject combatant in combatants)
         {
-            if(combatant.CompareTag("Enemy"))
+            if (!IsAlive(combatant))
+                continue;
+
+            if (combatant.CompareTag("Enemy"))
                 enemiesAlive = true;
             else if(combatant.CompareTag("Adventurer"))
                 adventurersAlive = true;
 
             if (adventurersAlive && enemiesAlive)
-                break;
+                return true;
         }
 
-        if (adventurersAlive && enemiesAlive) return true;
-        else return false;
+        return false;
     }
 
     public void EndCombat()
     {
         IsInCombat = false;
+
+        currentCombatant = null;
+        isStartingTurn = false;
 
         GameManager.Instance.CurrentState = GameState.Exploration;
         
@@ -186,15 +249,17 @@ public class CombatManager : MonoBehaviour
         if (combatant == null)
             return;
 
-        // Remove from combatant list
-        if (combatants.Contains(combatant))
-        {
-            combatants.Remove(combatant);
+        // Find combatant's position in the turn order
+        int removedIndex = combatants.IndexOf(combatant);
 
-            Debug.Log(combatant.name + " was removed from combat.");
-        }
+        if (removedIndex == -1)
+            return;
 
-        // If their turn was happening, end it
+        combatants.Remove(combatant);
+
+        Debug.Log(combatant.name + " was removed from combat.");
+
+        // Next turn
         if (currentCombatant == combatant)
         {
             currentCombatant = null;
@@ -205,9 +270,12 @@ public class CombatManager : MonoBehaviour
             }
             else
             {
-                // Start next valid turn
-                StartCoroutine(AdvanceTurnAfterRemoval());
+                StartCoroutine(AdvanceTurn(removedIndex - 1));
             }
+        }
+        else if (!CheckRemainingCombatants())
+        {
+            EndCombat();
         }
     }
 

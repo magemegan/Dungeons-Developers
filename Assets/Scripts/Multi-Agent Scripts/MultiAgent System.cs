@@ -102,6 +102,33 @@ public class MultiAgentSystem : MonoBehaviour
 
         Debug.Log(sender.name + " sent callout: " + callout);
 
+        // A combat-started callout creates an assistance request
+        if (callout == AgentCallout.CombatStarted)
+        {
+            CreateAssistanceRequest(sender, AssistanceReason.ProtectAlly);
+
+            // Find the request that was created
+            AssistanceRequest request = assistanceRequests.Find(r => r.requestingAgent == sender.gameObject && r.isActive);
+
+            if (request != null)
+            {
+                // Find all active agents
+                MultiAgentUtility[] allAgents = FindObjectsByType<MultiAgentUtility>(FindObjectsSortMode.None);
+
+                foreach (MultiAgentUtility agent in allAgents)
+                {
+                    if (agent == null || agent == sender)
+                        continue;
+
+                    // Only notify allies.
+                    if (agent.GetTeam() != sender.GetTeam())
+                        continue;
+
+                    agent.ReceiveCallout(sender, callout, request);
+                }
+            }
+        }
+
         CalloutSent?.Invoke(sender, callout);
     }
 
@@ -307,21 +334,4 @@ public class MultiAgentSystem : MonoBehaviour
         // Remove information belonging to destroyed GameObjects
         agents.RemoveAll(info => info.agent == null);
     }
-
-
-
-
-
-
-
-
-
-    //    CreateAssistanceRequest()
-    //    AcceptAssistance()
-    //    DeclineAssistance() 
-    //CancelAssistanceRequest()
-    //SendCallout()
-    //GetTeamInformation()
-    //GetAssistanceRequests()
-    //GetAcceptedAssistanceRequests()
 }
